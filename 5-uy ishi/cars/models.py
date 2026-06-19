@@ -1,0 +1,20 @@
+from django.db import models
+
+
+class CarBrand(models.Model):
+    name = models.CharField(max_length=255, unique=True)
+    country = models.TextField()
+
+    def __str__(self):
+        return self.name
+
+
+class Cars(models.Model):
+    model_name = models.CharField(max_length=255)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    color = models.CharField(max_length=100)
+    year = models.PositiveIntegerField()
+    brand = models.ForeignKey(CarBrand, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.model_name
